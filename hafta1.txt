@@ -1,0 +1,14 @@
+topunBırakildigiYukseklik=100
+topunAgirligi=1000
+yeniYukseklik=topunAgirligi* topunBırakildigiYukseklik*0.1
+############################################
+yukseklik = 10        # Topun bırakıldığı yükseklik (metre)
+katsayi = 0.6         # Topun sıçrama yeteneği (0 ile 1 arası)
+limit = 0.01          # 1 cm'nin altına düştüğünde durdu sayıyoruz
+toplam_yol = yukseklik # İlk düşüşü mesafeye ekleyerek başlıyoruz
+
+while (yukseklik * katsayi) > limit:
+    yukseklik = yukseklik * katsayi # Yeni zıplama yüksekliği
+    toplam_yol += (yukseklik * 2)   # Hem çıkış hem iniş mesafesini ekle
+
+print(f"Topun katettiği toplam mesafe: {toplam_yol:.2f} metre")
